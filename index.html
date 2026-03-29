@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Diamond Fortune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <img src="logo.jpeg" alt="Diamond Fortune logo" class="brand-logo" />
+        <div>
+          <h1>Diamond Fortune</h1>
+          <p>mobile betting demo</p>
+        </div>
+      </div>
+      <div class="top-balance" id="topBalance">$12,500</div>
+    </header>
+
+    <main class="content">
+      <section class="tab active" id="home">
+        <div class="hero glass">
+          <div class="pill live-pill"><span></span> Round Demo</div>
+          <h2>Мобильный shell без сдвигов и поломанных окон</h2>
+          <p>Интерфейс заточен под экран телефона: нормальный скролл, ввод суммы без багов, полноэкранные игровые окна и раунды по таймеру.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-tab-target="games">Открыть игры</button>
+            <button class="secondary-btn" id="randomGameBtn">Случайная игра</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass"><span>Баланс</span><strong id="balanceDisplay">$12,500</strong></div>
+          <div class="stat-card glass"><span>Игроков online</span><strong id="onlineCount">1,842</strong></div>
+          <div class="stat-card glass"><span>Средний банк</span><strong id="poolCount">$24,900</strong></div>
+        </div>
+
+        <div class="section-title-row">
+          <h3>Главные игры</h3>
+          <button class="text-link" data-tab-target="games">Все игры</button>
+        </div>
+        <div class="game-strip" id="featuredGames"></div>
+      </section>
+
+      <section class="tab" id="games">
+        <div class="section-title-row sticky-row">
+          <h3>Игры</h3>
+          <div class="search-pill">round based</div>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+      </section>
+
+      <section class="tab" id="wallet">
+        <div class="wallet-card glass">
+          <div>
+            <p class="muted">Ваш баланс</p>
+            <h3 id="walletBalance">$12,500</h3>
+          </div>
+          <div class="wallet-actions">
+            <button class="primary-btn small" id="depositBtn">+$500</button>
+            <button class="secondary-btn small" id="bonusBtn">Bonus</button>
+          </div>
+        </div>
+        <div class="transactions glass">
+          <h4>История</h4>
+          <div id="transactionsList"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="profile">
+        <div class="profile-card glass">
+          <img src="logo.jpeg" alt="avatar" class="avatar" />
+          <h3>Diamond Player</h3>
+          <p class="muted">Telegram Mini App ready demo</p>
+          <div class="profile-badges">
+            <span>USD Mode</span>
+            <span>Mobile UI</span>
+            <span>Round Timer</span>
+          </div>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row glass"><span>Валюта</span><strong>$ USD</strong></div>
+          <div class="setting-row glass"><span>Игровой формат</span><strong>Ставка → таймер → анимация → результат</strong></div>
+          <div class="setting-row glass"><span>Экран</span><strong>Phone-first</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass">
+      <button class="nav-btn active" data-tab-target="home"><span>⌂</span><b>Главная</b></button>
+      <button class="nav-btn" data-tab-target="games"><span>◫</span><b>Игры</b></button>
+      <button class="nav-btn center" id="navPlay"><span>▶</span></button>
+      <button class="nav-btn" data-tab-target="wallet"><span>$</span><b>Кошелёк</b></button>
+      <button class="nav-btn" data-tab-target="profile"><span>☰</span><b>Профиль</b></button>
+    </nav>
+  </div>
+
+  <div class="game-modal hidden" id="gameModal" aria-hidden="true">
+    <div class="game-frame">
+      <div class="game-header glass">
+        <button class="back-btn" id="closeGame">←</button>
+        <div class="game-heading">
+          <h3 id="gameTitle">Game</h3>
+          <p id="gameSubtitle">Round demo</p>
+        </div>
+        <div class="game-balance" id="modalBalance">$12,500</div>
+      </div>
+      <div class="game-body" id="gameBody"></div>
+    </div>
+  </div>
+
+  <template id="roundGameTemplate">
+    <div class="round-meta glass">
+      <div class="round-stat"><span>Раунд</span><strong id="roundId">#2418</strong></div>
+      <div class="round-stat"><span>До запуска</span><strong id="countdownLabel">15.0s</strong></div>
+      <div class="round-stat"><span>Игроков</span><strong id="playersCount">38</strong></div>
+      <div class="round-stat"><span>Банк</span><strong id="poolLabel">$8,750</strong></div>
+    </div>
+    <div class="history-row" id="gameHistory"></div>
+    <div class="stage-card glass">
+      <div class="result-box" id="mainResult">Ожидание</div>
+      <div class="stage-area" id="stageArea"></div>
+      <p class="info-line big" id="roundInfo">Приём ставок открыт. Поставь сумму и дождись начала раунда.</p>
+    </div>
+    <div class="bet-panel glass">
+      <div class="bet-row amount-row">
+        <div class="amount-wrap"><span>$</span><input type="number" id="betInput" value="500" min="1" step="1" inputmode="decimal" /></div>
+        <button class="chip-btn" data-chip="100">+100</button>
+        <button class="chip-btn" data-chip="500">+500</button>
+        <button class="chip-btn" data-chip="1000">+1K</button>
+      </div>
+      <div class="bet-grid" id="betOptions"></div>
+      <button class="primary-btn full" id="placeBetBtn">Поставить в текущий раунд</button>
+      <div class="queued-bet" id="queuedBet">Ставка не выбрана</div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
